@@ -1,21 +1,22 @@
 # Robot SYSMER 2A — Riedel Ruben & Zielinski Antoni
 
-Projet d'électronique embarquée du module SYSMER (2e année, SeaTech, encadré par M. Gies) : programmation du robot mobile sur microcontrôleur **dsPIC33EP512MU814**.
+TP d'électronique embarquée du module SYSMER (SeaTech, 2e année, M. Gies) : pilotage d'un robot mobile à deux moteurs sur microcontrôleur **dsPIC33EP512MU814**.
 
-## Contenu
+## Ce que fait le programme
 
-Le projet MPLAB X se trouve dans `Embedded/Robot_Riedel_Ruben_Zielinski_Antoni.X/` :
+Au démarrage, `main.c` initialise l'oscillateur, les entrées/sorties, les timers 1 et 23, puis les PWM des moteurs, et fixe une consigne de vitesse de 20 % sur chaque roue. Les LED servent de témoins.
 
 | Fichier | Rôle |
 |---|---|
-| `main.c` | Point d'entrée : initialisation de l'oscillateur, des E/S, des timers et des PWM |
-| `ChipConfig.c/.h` | Configuration du microcontrôleur et de l'oscillateur |
+| `main.c` | Initialisation et boucle principale |
 | `IO.c/.h` | Affectation des broches (LED, moteurs) |
+| `PWM.c/.h` | Vitesse des moteurs gauche et droit, en % |
 | `timer.c/.h` | Timers 1 et 23 |
-| `PWM.c/.h` | Commande en vitesse des moteurs gauche et droit |
 | `robot.c/.h` | État du robot (consignes et commandes de vitesse) |
-| `Toolbox.c/.h` | Fonctions utilitaires |
+| `ChipConfig.c/.h` | Configuration du microcontrôleur |
 
-## Compiler
+Tout est dans `Embedded/Robot_Riedel_Ruben_Zielinski_Antoni.X/`.
 
-Ouvrir le dossier `.X` dans **MPLAB X IDE** avec le compilateur **XC-DSC**, puis compiler et flasher la carte.
+## Compiler et flasher
+
+Ouvrir le dossier `.X` dans **MPLAB X IDE** avec le compilateur **XC-DSC**, compiler, puis programmer la carte.
